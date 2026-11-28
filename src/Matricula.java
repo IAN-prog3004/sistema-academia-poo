@@ -1,6 +1,6 @@
 import java.time.LocalDate;
-public class Matricula {
 
+public class Matricula {
     private int id;
     private Aluno aluno;
     private Plano plano;
@@ -8,18 +8,24 @@ public class Matricula {
     private LocalDate dataFim;
     private double valorTotal;
     private double desconto;
-    private String situacao;
+    private SituacaoMatricula situacao;
+
+    private static final double LIMITE_DESCONTO = 30.0;
 
     public Matricula(int id, Aluno aluno, Plano plano,
                      double desconto) {
-
         if (aluno == null || plano == null) {
             throw new IllegalArgumentException("Aluno e plano são obrigatórios!");
         }
 
-        if (desconto < 0 || desconto > 100) {
-            throw new IllegalArgumentException("Desconto inválido!");
+        if (desconto < 0 || desconto > LIMITE_DESCONTO) {
+            throw new IllegalArgumentException(
+                    "Desconto inválido! O limite máximo permitido é de " + LIMITE_DESCONTO + "%.");
         }
+
+//        if (desconto < 0 || desconto > 100) {
+//            throw new IllegalArgumentException("Desconto inválido!");
+//        }
 
         if (plano.getValor() <= 0 ||
                 plano.getDuracao() <= 0) {
@@ -41,33 +47,40 @@ public class Matricula {
         this.valorTotal =
                 valorBruto - (valorBruto * desconto / 100);
 
-        this.situacao = "ATIVA";
+        this.situacao = SituacaoMatricula.ATIVA;
+
+        aluno.matricular();
+
     }
 
     public void concluir() {
-        if (!situacao.equals("ATIVA")) {
-            System.out.println("Matrícula não está ativa!");
-            return;
+        if (!situacao.equals(SituacaoMatricula.ATIVA)) {
+            throw new MatriculaInativa("Matricula inativa!");
         }
 
-        situacao = "CONCLUIDA";
+        situacao = SituacaoMatricula.CONCLUIDA;
+
+
+
         System.out.println("Matrícula concluída!");
     }
 
     public void cancelar() {
-        if (!situacao.equals("ATIVA")) {
-            System.out.println("Matrícula não está ativa!");
-            return;
+        if (!situacao.equals(SituacaoMatricula.ATIVA)) {
+            throw new MatriculaInativa("Matricula inativa!");
         }
 
-        situacao = "CANCELADA";
+        situacao = SituacaoMatricula.CANCELADA;
+
+        aluno.cancelarMatricula();
+
         System.out.println("Matrícula cancelada!");
     }
 
     public void consultar() {
         System.out.println("ID: " + id);
         System.out.println("Aluno: " + aluno.getNome());
-        System.out.println("Plano: " + plano.getNome());
+        System.out.println("Plano: " + plano.getTipo());
         System.out.println("Início: " + dataInicio);
         System.out.println("Fim: " + dataFim);
         System.out.println("Desconto: " + desconto + "%");
@@ -91,8 +104,7 @@ public class Matricula {
         return valorTotal;
     }
 
-    public String getSituacao() {
+    public SituacaoMatricula getSituacao() {
         return situacao;
     }
 }
-

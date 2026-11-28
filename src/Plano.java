@@ -1,13 +1,13 @@
 public class Plano {
     private int idPlano;
-    private String nome;
+    private TipoPlano tipo;
     private double valor;
     private int duracao;
     private boolean planoAtivo;
 
-    public Plano(int idPlano, String nome, double valor, int duracao) {
+    public Plano(int idPlano, TipoPlano tipoPlano, double valor, int duracao) {
         this.idPlano = idPlano;
-        this.nome = nome;
+        this.tipo = tipoPlano;
         this.valor = valor;
         this.duracao = duracao;
         this.planoAtivo = true;
@@ -21,12 +21,12 @@ public class Plano {
         this.idPlano = idPlano;
     }
 
-    public String getNome() {
-        return nome;
+    public TipoPlano getTipo() {
+        return tipo;
     }
 
-    public void setNome(String nome) {
-        this.nome = nome;
+    public void setTipo(TipoPlano tipo) {
+        this.tipo = tipo;
     }
 
     public double getValor() {
@@ -56,7 +56,7 @@ public class Plano {
     }
 
     public void consultarPlano() {
-        System.out.println("Nome: " + nome);
+        System.out.println("Tipo: " + getTipo());
         System.out.println("Valor: R$ " + valor);
         System.out.println("Duração: " + duracao + " meses");
         System.out.println("Ativo: " + planoAtivo);
@@ -70,10 +70,9 @@ public class Plano {
     @Override
     public String toString() {
         return "ID do Plano: " + idPlano +
-                "\nNome: " + nome +
+                "\nTipo: " + getTipo() +
                 "\nValor: R$ " + valor +
                 "\nDuração: " + duracao + " meses" +
                 "\nPlano ativo: " + planoAtivo + "\n";
     }
 }
-

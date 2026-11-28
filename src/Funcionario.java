@@ -66,6 +66,3 @@ public class Funcionario extends Pessoa {
                 "\nFuncionário ativo: " + funcionarioAtivo + "\n";
     }
 }
-
-
-

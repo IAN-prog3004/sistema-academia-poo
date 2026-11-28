@@ -22,7 +22,7 @@ public class Aluno extends Pessoa {
     }
 
     public void consultarPlano() {
-        System.out.println("Plano: " + plano.getNome());
+        System.out.println("Plano: " + plano.getTipo());
         System.out.println("Valor: R$ " + plano.getValor());
     }
 
@@ -46,10 +46,8 @@ public class Aluno extends Pessoa {
                 "\nIdade: " + getIdade() +
                 "\nTelefone: " + getTelefone() +
                 "\nMatrícula: " + matricula +
-                "\nPlano: " + plano.getNome() +
+                "\nPlano: " + plano.getTipo() +
                 "\nEmail: " + getEmail() +
                 "\nMatrícula ativa: " + matriculaAtiva + "\n";
     }
 }
-
-
