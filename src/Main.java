@@ -93,27 +93,33 @@ void main() {
         System.out.println("2 - Cartão");
 
         System.out.print("Escolha a forma de pagamento: ");
-        int opcaoPagamento = sc.nextInt();
-
         MetodoPagamento pagamento = null;
 
-        switch (opcaoPagamento) {
-            case 1:
-                pagamento = new PagamentoPix();
-                break;
+        while (pagamento == null) {
 
-            case 2:
-                pagamento = new PagamentoCartao();
-                break;
+            System.out.println("1 - PIX");
+            System.out.println("2 - Cartão");
 
-            default:
-                System.out.println("Forma de pagamento inválida!");
-                break;
+            System.out.print("Escolha a forma de pagamento: ");
+            int opcaoPagamento = sc.nextInt();
+
+            switch (opcaoPagamento) {
+
+                case 1:
+                    pagamento = new PagamentoPix();
+                    break;
+
+                case 2:
+                    pagamento = new PagamentoCartao();
+                    break;
+
+                default:
+                    System.out.println("Forma de pagamento inválida!");
+                    System.out.println("Tente novamente.\n");
+            }
         }
 
-        if (pagamento != null) {
-            pagamento.pagar(matricula1.getValorTotal());
-        }
+        matricula1.realizarPagamento(pagamento);
 
         System.out.println("\n--- Testando presença ---");
         aluno.registraPresenca();

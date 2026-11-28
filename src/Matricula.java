@@ -9,6 +9,7 @@ public class Matricula {
     private double valorTotal;
     private double desconto;
     private SituacaoMatricula situacao;
+    private SituacaoPagamento situacaoPagamento;
 
     private static final double LIMITE_DESCONTO = 30.0;
 
@@ -47,27 +48,57 @@ public class Matricula {
         this.valorTotal =
                 valorBruto - (valorBruto * desconto / 100);
 
-        this.situacao = SituacaoMatricula.ATIVA;
+        this.situacao = SituacaoMatricula.PENDENTE;
+        this.situacaoPagamento = SituacaoPagamento.PENDENTE;
+    }
 
-        aluno.matricular();
+    public void realizarPagamento(MetodoPagamento metodoPagamento) {
 
+        if (metodoPagamento == null) {
+            throw new IllegalArgumentException(
+                    "Método de pagamento obrigatório!"
+            );
+        }
+
+        if (situacaoPagamento == SituacaoPagamento.APROVADO) {
+            System.out.println("Pagamento já realizado!");
+            return;
+        }
+
+        boolean aprovado = metodoPagamento.pagar(valorTotal);
+
+        if (aprovado) {
+            situacaoPagamento = SituacaoPagamento.APROVADO;
+
+            aluno.matricular();
+
+            situacao = SituacaoMatricula.ATIVA;
+
+            System.out.println("Pagamento aprovado!");
+            System.out.println("Matrícula ativada!");
+        } else {
+            situacaoPagamento = SituacaoPagamento.RECUSADO;
+
+            System.out.println("Pagamento recusado!");
+        }
     }
 
     public void concluir() {
-        if (!situacao.equals(SituacaoMatricula.ATIVA)) {
-            throw new MatriculaInativa("Matricula inativa!");
+        if (situacaoPagamento != SituacaoPagamento.APROVADO ||
+                situacao != SituacaoMatricula.ATIVA) {
+            throw new MatriculaInativa("Matrícula não está ativa!");
         }
 
         situacao = SituacaoMatricula.CONCLUIDA;
-
-
 
         System.out.println("Matrícula concluída!");
     }
 
     public void cancelar() {
-        if (!situacao.equals(SituacaoMatricula.ATIVA)) {
-            throw new MatriculaInativa("Matricula inativa!");
+        if (situacao == SituacaoMatricula.CANCELADA ||
+                situacao == SituacaoMatricula.CONCLUIDA) {
+
+            throw new MatriculaInativa("Matrícula não pode ser cancelada!");
         }
 
         situacao = SituacaoMatricula.CANCELADA;
@@ -86,6 +117,7 @@ public class Matricula {
         System.out.println("Desconto: " + desconto + "%");
         System.out.println("Total: R$ " + valorTotal);
         System.out.println("Situação: " + situacao);
+        System.out.println("Pagamento: " + situacaoPagamento);
     }
 
     public int getId() {
@@ -106,5 +138,9 @@ public class Matricula {
 
     public SituacaoMatricula getSituacao() {
         return situacao;
+    }
+
+    public SituacaoPagamento getSituacaoPagamento() {
+        return situacaoPagamento;
     }
 }

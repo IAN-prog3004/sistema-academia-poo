@@ -1,7 +1,8 @@
 public enum SituacaoMatricula {
-    ATIVA(1),
-    CONCLUIDA(2),
-    CANCELADA(3);
+    PENDENTE(1),
+    ATIVA(2),
+    CONCLUIDA(3),
+    CANCELADA(4);
 
     private final int valor;
 
