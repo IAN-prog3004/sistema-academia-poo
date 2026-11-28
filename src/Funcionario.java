@@ -52,6 +52,10 @@ public class Funcionario extends Pessoa {
             System.out.println("Funcionário inativo!");
         }
     }
+    public void ativarFuncionario() {
+        funcionarioAtivo = true;
+        System.out.println("Funcionário reativado!");
+    }
 
     @Override
     public String toString() {

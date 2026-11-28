@@ -50,4 +50,5 @@ public class Aluno extends Pessoa {
                 "\nEmail: " + getEmail() +
                 "\nMatrícula ativa: " + matriculaAtiva + "\n";
     }
+
 }
