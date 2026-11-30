@@ -12,7 +12,11 @@ O sistema é destinado principalmente a:
 - *Funcionários:* profissionais que possuem cargo, salário e turno de trabalho registrados.
 - *Professores:* responsáveis pelas atividades físicas e orientação dos alunos.
 
-## 👥 Equipe
+## 📂 Diagrama de classes UML
+
+![Diagrama de classses UML](./docs/uml_sistema_academia_poo.png)
+
+### 👥 Equipe
 - José Ian
 - Claro José
 - Dante Lima
