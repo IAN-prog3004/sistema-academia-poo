@@ -12,7 +12,36 @@ O sistema é destinado principalmente a:
 - *Funcionários:* profissionais que possuem cargo, salário e turno de trabalho registrados.
 - *Professores:* responsáveis pelas atividades físicas e orientação dos alunos.
 
-## 📂 Diagrama de classes UML
+## 📂 Estrutura de pastas
+
+```text
+├── .idea/
+├── docs/ # Pasta que contém o diagrama uml
+├────────── uml_sistema_academia_poo.png
+├── out/
+├── src/ # Pasta que contém todos os códigos do sistema
+├────────── Main.java # Classe de testes
+├────────── Pessoa.java # Super classe
+├────────── Aluno.java # Subclasse de Pessoa
+├────────── Professor.java # Subclasse de Pessoa
+├────────── Funcionario.java # Subclasse de Pessoa
+├────────── Plano.java # Classe
+├────────── Matricula.java # Classe
+├────────── CargoFuncionario.java # Enum
+├────────── EspecialidadeProfessor.java # Enum
+├────────── SituacaoMatricula.java # Enum
+├────────── SituacaoPagamento.java # Enum
+├────────── TipoPlano.java # Enum
+├────────── MetodoPagamento.java # Interface
+├────────── PagamentoCartao.java # Classe que implementa MetodoPagamento
+├────────── PagamentoPix.java # Classe que implementa MetodoPagamento
+├────────── MatriculaInativa.java # Exception personalizada
+├── .gitignore/
+├── README.md/ # Arquivo de documentação do sistema
+└── Recisao.iml/
+```
+
+## 📖 Diagrama de classes UML
 
 ![Diagrama de classses UML](./docs/uml_sistema_academia_poo.png)
 
